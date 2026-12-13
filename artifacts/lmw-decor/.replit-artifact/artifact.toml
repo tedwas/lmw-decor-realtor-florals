@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "LMW Decor"
+description = "Floral styling for open houses and thoughtful client gifts for realtors in Montclair, New Jersey, with inquiry capture."
+version = "1.0.0"
+id = "artifacts/lmw-decor"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 25234
+
+[services.development]
+run = "pnpm --filter @workspace/lmw-decor run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/lmw-decor", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/lmw-decor/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25234"
+BASE_PATH = "/"
